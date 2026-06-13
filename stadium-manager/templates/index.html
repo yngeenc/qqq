@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Stadium Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Stadium Manager</h1>
+            <p class="subtitle">Управляй аренами, турнирами и командами в одной панели.</p>
+        </div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/arenas">Арены</a>
+            <a href="/matches">Матчи</a>
+            <a href="/tournaments">Турниры</a>
+            <a href="/account">Аккаунт</a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <section class="hero card">
+        <div>
+            <span class="eyebrow">Панель управления</span>
+            <h2>Все ключевые данные стадиона в одном месте</h2>
+            <p>Отслеживай активные турниры, управление аренами и матчи в режиме реального времени.</p>
+        </div>
+        <div class="hero-actions">
+            <a href="/tournaments" class="button">Турниры</a>
+            <a href="/arenas" class="button button-secondary">Арены</a>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card card">
+            <span>Матчей</span>
+            <strong><?= safe($matches_count) ?></strong>
+        </article>
+        <article class="stat-card card">
+            <span>Команд</span>
+            <strong><?= safe($teams_count) ?></strong>
+        </article>
+        <article class="stat-card card">
+            <span>Арены</span>
+            <strong><?= safe($arenas_count) ?></strong>
+        </article>
+        <article class="stat-card card">
+            <span>Турниров</span>
+            <strong><?= safe($tournaments_count) ?></strong>
+        </article>
+    </section>
+
+    <section class="overview-grid">
+        <div class="card overview-card">
+            <h3>Активные турниры</h3>
+            <?php if (!empty($active_tournaments)): ?>
+            <ul>
+                <?php foreach ($active_tournaments as $tournament): ?>
+                    <li>
+                        <strong><?= safe($tournament['name']) ?></strong>
+                        <span><?= safe($tournament['start_date']) ?> — <?= safe($tournament['end_date']) ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <?php else: ?>
+                <p>Пока нет активных турниров.</p>
+            <?php endif; ?>
+        </div>
+
+        <div class="card overview-card">
+            <h3>Быстрые ссылки</h3>
+            <div class="quick-links">
+                <a href="/teams">Список команд</a>
+                <a href="/create_tournament">Новый турнир</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="card upcoming-card">
+        <h3>Ближайшие матчи</h3>
+        <div id="upcoming-matches">
+            <p>Загрузка ближайших матчей...</p>
+        </div>
+    </section>
+</main>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матчи</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Матчи</h1>
+            <p class="subtitle">Просматривай прошедшие и запланированные матчи, редактируй счёт и статус.</p>
+        </div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/arenas">Арены</a>
+            <a href="/tournaments">Турниры</a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <?php if (!empty($matches)): ?>
+        <?php foreach ($matches as $match): ?>
+            <div class="card">
+                <h2><?= safe($match['team1']) ?> <?= safe($match['score1']) ?> : <?= safe($match['score2']) ?> <?= safe($match['team2']) ?></h2>
+                <p>Арена: <?= safe($match['arena']) ?></p>
+                <p>Статус: <?= safe($match['status']) ?></p>
+                <a href="/matches?selected=<?= urlencode((string)$match['id']) ?>" class="button">Редактировать</a>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>Матчи пока не созданы.</p>
+    <?php endif; ?>
+
+    <section class="create-match-form card">
+        <h2>Симулировать новый матч</h2>
+        <form method="post" action="/create_match">
+            <label>
+                Команда 1
+                <input type="text" name="team1" required>
+            </label>
+            <label>
+                Команда 2
+                <input type="text" name="team2" required>
+            </label>
+            <label>
+                Арена
+                <input type="text" name="arena" required>
+            </label>
+            <button type="submit">Создать матч</button>
+        </form>
+    </section>
+
+    <?php if (!empty($selected_match)): ?>
+    <section class="card edit-match-form">
+        <h2>Редактировать матч</h2>
+        <form method="post" action="/update_match/<?= urlencode((string)$selected_match['id']) ?>">
+            <label>
+                Команда 1
+                <input type="text" name="team1" value="<?= safe($selected_match['team1']) ?>" required>
+            </label>
+            <label>
+                Команда 2
+                <input type="text" name="team2" value="<?= safe($selected_match['team2']) ?>" required>
+            </label>
+            <label>
+                Арена
+                <input type="text" name="arena" value="<?= safe($selected_match['arena']) ?>" required>
+            </label>
+            <label>
+                Счёт 1
+                <input type="number" name="score1" value="<?= safe($selected_match['score1']) ?>" min="0">
+            </label>
+            <label>
+                Счёт 2
+                <input type="number" name="score2" value="<?= safe($selected_match['score2']) ?>" min="0">
+            </label>
+            <label>
+                Статус
+                <select name="status">
+                    <option value="finished" <?= $selected_match['status'] === 'finished' ? 'selected' : '' ?>>Завершён</option>
+                    <option value="scheduled" <?= $selected_match['status'] === 'scheduled' ? 'selected' : '' ?>>Запланирован</option>
+                </select>
+            </label>
+            <button type="submit">Сохранить</button>
+        </form>
+        <form method="post" action="/delete_match/<?= urlencode((string)$selected_match['id']) ?>" onsubmit="return confirm('Удалить матч?');">
+            <button type="submit" class="danger">Удалить матч</button>
+        </form>
+    </section>
+    <?php endif; ?>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команды</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Команды</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/tournaments">Турниры</a>
+        <a href="/arenas">Арены</a>
+    </nav>
+</header>
+<main>
+    <section class="card">
+        <h2>Все команды</h2>
+        <ul>
+            <?php if (!empty($teams)): ?>
+                <?php foreach ($teams as $team): ?>
+                    <li><?= safe($team['name']) ?> — рейтинг <?= safe($team['rating']) ?></li>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <li>Команды отсутствуют.</li>
+            <?php endif; ?>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

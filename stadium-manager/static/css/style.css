@@ -1,0 +1,574 @@
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #070707;
+    color: #f4f4f4;
+}
+
+header {
+    background: linear-gradient(135deg, #0d230f, #10181c);
+    padding: 24px 30px;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.04);
+}
+
+.header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #b8c3ab;
+}
+
+nav a {
+    color: #dfe6d0;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+.page-content {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 30px 60px;
+    display: grid;
+    gap: 24px;
+}
+
+.hero,
+.page-intro,
+.card,
+.filters-panel,
+.details-panel,
+.summary-panel,
+.cards-panel,
+.create-form,
+.tabs {
+    background: #121212;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+}
+
+.card {
+    padding: 24px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 220px;
+}
+
+.hero h2,
+.page-intro h2,
+.page-header h2 {
+    margin: 0 0 12px;
+    font-size: 2.1rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #8cff7e;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+}
+
+.hero-actions,
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.quick-links a,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: #00c853;
+    color: #0f0f0f;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.button-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #f4f4f4;
+}
+
+.stats-grid,
+.overview-grid,
+.arena-list,
+.tournament-list,
+.match-list {
+    display: grid;
+    gap: 20px;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+    text-align: left;
+}
+
+.stat-card span {
+    display: block;
+    color: #9eb78c;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    font-size: 2.5rem;
+    display: block;
+}
+
+.overview-grid {
+    grid-template-columns: 1.5fr 1fr;
+}
+
+.overview-card h3,
+.summary-panel h2,
+.cards-panel h2,
+.filters-panel h2,
+.details-panel h2 {
+    margin-top: 0;
+}
+
+.overview-card ul,
+.cards-panel ul,
+.summary-panel .stat-list,
+.tournament-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.overview-card li,
+.cards-panel li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.small-card {
+    margin-top: 16px;
+    padding: 18px;
+    text-align: left;
+}
+
+.small-card span {
+    display: block;
+    color: #9eb78c;
+    margin-bottom: 8px;
+}
+
+.small-card strong {
+    font-size: 1.8rem;
+}
+
+.page-grid {
+    display: grid;
+    grid-template-columns: 280px 1.5fr 320px;
+    gap: 24px;
+}
+
+.filters-panel,
+.summary-panel,
+.cards-panel,
+.details-panel {
+    padding: 24px;
+}
+
+.filters-panel label,
+.create-form label,
+.cards-panel label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+}
+
+.filters-panel select,
+.filters-panel input,
+.create-form input,
+.create-form select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    background: #0e0e0e;
+    color: #f4f4f4;
+}
+
+.create-form input[type="file"],
+.edit-form input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.create-form input[type="file"]::file-selector-button,
+.edit-form input[type="file"]::file-selector-button {
+    padding: 8px 16px;
+    background: #00c853;
+    color: #0f0f0f;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+.create-form input[type="file"]::file-selector-button:hover,
+.edit-form input[type="file"]::file-selector-button:hover {
+    background: #00e676;
+}
+
+
+.arena-card,
+.tournament-card,
+.match-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.arena-card:hover,
+.tournament-card:hover,
+.match-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,200,83,0.2);
+}
+
+.arena-card-top,
+.tournament-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.arena-card-top h3,
+.tournament-card-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.arena-card-top p,
+.tournament-card p,
+.stats-block div span {
+    color: #9eb78c;
+}
+
+.arena-details-row,
+.tournament-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.summary-panel .stat-list {
+    display: grid;
+    gap: 18px;
+}
+
+.status-chip,
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.status-chip.available,
+.status-badge.available {
+    background: #183d1b;
+    color: #8cff7e;
+}
+
+.status-chip.busy,
+.status-badge.busy {
+    background: #3b1d1d;
+    color: #ff8a65;
+}
+
+.arena-photo,
+.arena-photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #111 0%, #192c18 100%);
+    margin-bottom: 18px;
+}
+
+.arena-photo img,
+.arena-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.arena-photo-card {
+    height: 160px;
+    margin-bottom: 14px;
+}
+
+.arena-photo {
+    height: 220px;
+}
+
+.schedule-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.schedule-list li {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+.date-badge.free {
+    background: rgba(140, 255, 126, 0.15);
+    color: #8cff7e;
+}
+
+.date-badge.busy {
+    background: rgba(255, 138, 101, 0.15);
+    color: #ff8a65;
+}
+
+.calendar-section {
+    margin: 20px 0;
+    padding: 16px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+}
+
+.calendar-section h4,
+.calendar-section h5 {
+    margin: 0 0 12px 0;
+}
+
+.calendar-grid {
+    margin-bottom: 16px;
+}
+
+.calendar-month {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.month-header {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+}
+
+.weekdays div {
+    font-weight: bold;
+    padding: 4px;
+}
+
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.2s;
+}
+
+.calendar-day.free {
+    background: rgba(140, 255, 126, 0.1);
+    color: #8cff7e;
+}
+
+.calendar-day.free:hover {
+    background: rgba(140, 255, 126, 0.25);
+    border-color: #8cff7e;
+}
+
+.calendar-day.busy {
+    background: rgba(255, 138, 101, 0.1);
+    color: #ff8a65;
+}
+
+.calendar-day.busy:hover {
+    background: rgba(255, 138, 101, 0.25);
+    border-color: #ff8a65;
+}
+
+.empty-day {
+    aspect-ratio: 1;
+}
+
+.schedule-legend {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-dot.free {
+    background: #8cff7e;
+}
+
+.legend-dot.busy {
+    background: #ff8a65;
+}
+
+.schedule-dates {
+    margin-top: 12px;
+}
+
+.schedule-dates h5 {
+    margin: 0 0 8px 0;
+    font-size: 0.95rem;
+}
+
+.rental-controls {
+    margin: 16px 0;
+}
+
+.rental-form,
+.release-form {
+    background: rgba(0,200,83,0.08);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(140,255,126,0.2);
+}
+
+.release-form p {
+    margin: 0 0 12px 0;
+    color: rgba(255,255,255,0.8);
+}
+
+.rental-form label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.rental-form input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.rental-form input[type="date"]:focus {
+    outline: none;
+    border-color: #8cff7e;
+    box-shadow: 0 0 8px rgba(140,255,126,0.3);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.create-form {
+    padding: 28px;
+}
+
+@media (max-width: 1100px) {
+    .page-grid,
+    .overview-grid,
+    .stats-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 18px 16px;
+    }
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    nav a {
+        margin: 8px 12px 0 0;
+    }
+}

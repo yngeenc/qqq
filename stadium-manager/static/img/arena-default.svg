@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0d230f"/>
+      <stop offset="100%" stop-color="#142c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)" rx="24"/>
+  <circle cx="320" cy="180" r="96" fill="#146130" opacity="0.85"/>
+  <path d="M120 240 L520 240 L520 260 L120 260 Z" fill="#0f371b"/>
+  <path d="M160 220 L480 220 L480 240 L160 240 Z" fill="#1b4f2b"/>
+  <text x="320" y="190" font-family="Verdana, sans-serif" font-size="36" fill="#fff" text-anchor="middle">Арена</text>
+</svg>

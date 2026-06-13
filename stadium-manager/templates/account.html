@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Личный кабинет</h1>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/logout">Выйти</a>
+    </nav>
+</header>
+<main>
+    <div class="card">
+        <h2>Пользователь: <?= safe($user['username']) ?></h2>
+        <p>ID: <?= safe($user['id']) ?></p>
+    </div>
+
+    <section>
+        <h2>Пользователи</h2>
+        <?php if (!empty($users)): ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($users as $otherUser): ?>
+                    <tr>
+                        <td><?= safe($otherUser['id']) ?></td>
+                        <td><?= safe($otherUser['username']) ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p>Нет зарегистрированных пользователей.</p>
+        <?php endif; ?>
+    </section>
+</main>
+</body>
+</html>

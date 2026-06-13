@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Регистрация</h1>
+    <nav>
+        <a href="/login">Войти</a>
+    </nav>
+</header>
+<main class="card">
+    <form method="POST" action="/register">
+        <label>
+            Логин
+            <input type="text" name="username" required>
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="button">Зарегистрироваться</button>
+    </form>
+    <?php if (!empty($error)): ?>
+        <p class="error"><?= safe($error) ?></p>
+    <?php endif; ?>
+    <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+</main>
+</body>
+</html>

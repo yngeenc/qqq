@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Турниры — Stadium Manager</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Турниры</h1>
+            <p class="subtitle">Следи за ходом соревнований, назначай арены и формируй лучших победителей.</p>
+        </div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/teams">Команды</a>
+            <a href="/arenas">Арены</a>
+        </nav>
+    </div>
+</header>
+<main class="page-content">
+    <section class="page-intro card">
+        <div>
+            <h2>Турнирная панель</h2>
+            <p>Управляй активными и завершёнными турнирами, смотри победителей и арену для каждого события.</p>
+        </div>
+        <a class="button" href="#create-tournament">Создать турнир</a>
+    </section>
+
+    <section class="page-grid">
+        <aside class="summary-panel card">
+            <h2>Статистика</h2>
+            <div class="stat-list">
+                <div><strong><?= safe(count($active_tournaments)) ?></strong><span>Активных турниров</span></div>
+                <div><strong><?= safe(count($tournaments)) ?></strong><span>Всего турниров</span></div>
+                <div><strong><?= safe(count($teams)) ?></strong><span>Команд</span></div>
+                <div><strong><?= safe(count($arenas)) ?></strong><span>Арн</span></div>
+            </div>
+        </aside>
+
+        <section class="tournament-list">
+            <div class="tabs card">
+                <a href="/tournaments?status=active" class="tab <?= $status_tab === 'active' ? 'active' : '' ?>">Активные</a>
+                <a href="/tournaments?status=finished" class="tab <?= $status_tab === 'finished' ? 'active' : '' ?>">Завершённые</a>
+            </div>
+            <?php if ($status_tab === 'finished'): ?>
+                <?php foreach ($finished_tournaments as $tournament): ?>
+                    <article class="tournament-card card">
+                        <div class="tournament-card-header">
+                            <h3><?= safe($tournament['name']) ?></h3>
+                            <span class="status-chip"><?= safe($tournament['status']) ?></span>
+                        </div>
+                        <p>Формат: <strong><?= safe($tournament['format']) ?></strong></p>
+                        <p>Команд: <strong><?= safe($tournament['teams_count']) ?></strong></p>
+                        <p>Арена: <strong><?= safe($tournament['arena_name'] ?: 'Не назначена') ?></strong></p>
+                        <p>Победитель: <strong><?= safe($tournament['winner'] ?: 'Случайно выбран') ?></strong></p>
+                        <p>Даты: <?= safe($tournament['start_date']) ?> — <?= safe($tournament['end_date']) ?></p>
+                        <p>Призовой фонд: <?= safe($tournament['prize']) ?></p>
+                        <a href="/tournaments?status=finished&selected=<?= urlencode((string)$tournament['id']) ?>" class="button">Редактировать</a>
+                    </article>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <?php foreach ($active_tournaments as $tournament): ?>
+                    <article class="tournament-card card">
+                        <div class="tournament-card-header">
+                            <h3><?= safe($tournament['name']) ?></h3>
+                            <span class="status-chip"><?= safe($tournament['status']) ?></span>
+                        </div>
+                        <p>Формат: <strong><?= safe($tournament['format']) ?></strong></p>
+                        <p>Команд: <strong><?= safe($tournament['teams_count']) ?></strong></p>
+                        <p>Арена: <strong><?= safe($tournament['arena_name'] ?: 'Автоматически') ?></strong></p>
+                        <p>Даты: <?= safe($tournament['start_date']) ?> — <?= safe($tournament['end_date']) ?></p>
+                        <p>Призовой фонд: <?= safe($tournament['prize']) ?></p>
+                        <a href="/tournaments?status=active&selected=<?= urlencode((string)$tournament['id']) ?>" class="button">Редактировать</a>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </section>
+
+        <aside class="cards-panel card">
+            <h2>Команды</h2>
+            <ul>
+                <?php if (!empty($teams)): ?>
+                    <?php foreach ($teams as $team): ?>
+                        <li><?= safe($team['name']) ?> — <?= safe($team['rating']) ?></li>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <li>Команды отсутствуют.</li>
+                <?php endif; ?>
+            </ul>
+            <h2>Арены</h2>
+            <ul>
+                <?php if (!empty($arenas)): ?>
+                    <?php foreach ($arenas as $arena): ?>
+                        <li><?= safe($arena['name']) ?> — <?= safe($arena['sport_type']) ?></li>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <li>Арены отсутствуют.</li>
+                <?php endif; ?>
+            </ul>
+        </aside>
+    </section>
+
+    <?php if (!empty($selected_tournament)): ?>
+    <section class="card edit-form">
+        <h2>Редактировать турнир</h2>
+        <form method="post" action="/update_tournament/<?= urlencode((string)$selected_tournament['id']) ?>">
+            <div class="form-grid">
+                <label>
+                    Название
+                    <input type="text" name="name" value="<?= safe($selected_tournament['name']) ?>" required>
+                </label>
+                <label>
+                    Формат
+                    <select name="format">
+                        <option value="Круговая система" <?= $selected_tournament['format'] === 'Круговая система' ? 'selected' : '' ?>>Круговая система</option>
+                        <option value="Плей-офф" <?= $selected_tournament['format'] === 'Плей-офф' ? 'selected' : '' ?>>Плей-офф</option>
+                    </select>
+                </label>
+                <label>
+                    Команд
+                    <input type="number" name="teams_count" min="2" value="<?= safe($selected_tournament['teams_count']) ?>" required>
+                </label>
+                <label>
+                    Арена
+                    <select name="arena_name">
+                        <option value="">Автоматически</option>
+                        <?php foreach ($arenas as $arena): ?>
+                            <option value="<?= safe($arena['name']) ?>" <?= $selected_tournament['arena_name'] === $arena['name'] ? 'selected' : '' ?>><?= safe($arena['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label>
+                    Начало
+                    <input type="date" name="start_date" value="<?= safe($selected_tournament['start_date']) ?>" required>
+                </label>
+                <label>
+                    Конец
+                    <input type="date" name="end_date" value="<?= safe($selected_tournament['end_date']) ?>" required>
+                </label>
+                <label>
+                    Призовой фонд
+                    <input type="text" name="prize" value="<?= safe($selected_tournament['prize']) ?>">
+                </label>
+                <label>
+                    Статус
+                    <select name="status">
+                        <option value="active" <?= $selected_tournament['status'] === 'active' ? 'selected' : '' ?>>Активный</option>
+                        <option value="finished" <?= $selected_tournament['status'] === 'finished' ? 'selected' : '' ?>>Завершённый</option>
+                    </select>
+                </label>
+                <label>
+                    Победитель
+                    <input type="text" name="winner" value="<?= safe($selected_tournament['winner']) ?>">
+                </label>
+            </div>
+            <button type="submit" class="button">Сохранить турнир</button>
+        </form>
+        <form method="post" action="/delete_tournament/<?= urlencode((string)$selected_tournament['id']) ?>" onsubmit="return confirm('Удалить турнир?');">
+            <button type="submit" class="danger">Удалить турнир</button>
+        </form>
+    </section>
+    <?php endif; ?>
+
+    <section id="create-tournament" class="card create-form">
+        <h2>Новый турнир</h2>
+        <form method="post" action="/create_tournament">
+            <div class="form-grid">
+                <label>
+                    Название
+                    <input type="text" name="name" required>
+                </label>
+                <label>
+                    Формат
+                    <select name="format">
+                        <option value="Круговая система">Круговая система</option>
+                        <option value="Плей-офф">Плей-офф</option>
+                    </select>
+                </label>
+                <label>
+                    Команд
+                    <input type="number" name="teams_count" min="2" value="8" required>
+                </label>
+                <label>
+                    Арена
+                    <select name="arena_name">
+                        <option value="">Автоматически</option>
+                        <?php foreach ($arenas as $arena): ?>
+                            <option value="<?= safe($arena['name']) ?>"><?= safe($arena['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label>
+                    Начало
+                    <input type="date" name="start_date" required>
+                </label>
+                <label>
+                    Конец
+                    <input type="date" name="end_date" required>
+                </label>
+                <label>
+                    Призовой фонд
+                    <input type="text" name="prize" value="100 000 ₽">
+                </label>
+                <label>
+                    Статус
+                    <select name="status">
+                        <option value="active">Активный</option>
+                        <option value="finished">Завершённый</option>
+                    </select>
+                </label>
+            </div>
+            <button type="submit" class="button">Создать турнир</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
