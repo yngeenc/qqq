@@ -30,6 +30,43 @@ header h1 {
     color: #b8c3ab;
 }
 
+.subtitle-small {
+    margin: 6px 0 0;
+    color: #b8c3ab;
+    font-size: 0.95rem;
+}
+
+.preset-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.preset-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.preset-pill {
+    border: 1px solid rgba(140, 255, 126, 0.18);
+    background: rgba(0, 200, 83, 0.08);
+    color: #effff1;
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.preset-pill:hover {
+    transform: translateY(-1px);
+    background: rgba(0, 200, 83, 0.16);
+}
+
 nav a {
     color: #dfe6d0;
     text-decoration: none;

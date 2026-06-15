@@ -20,7 +20,9 @@ CREATE TABLE arenas (
     sport_type TEXT DEFAULT 'Футбол',
     renter_id INTEGER,
     image_path TEXT DEFAULT '/static/img/arena-default.svg',
-    rental_end_date TEXT DEFAULT NULL
+    rental_end_date TEXT DEFAULT NULL,
+    address TEXT DEFAULT '',
+    country TEXT DEFAULT 'Россия'
 );
 
 CREATE TABLE matches (

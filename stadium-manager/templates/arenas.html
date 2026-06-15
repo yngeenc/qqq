@@ -99,6 +99,12 @@
                     <div class="arena-details-row">
                         <span>Аренда:</span> <strong><?= safe($arena['price']) ?> ₽</strong>
                     </div>
+                    <div class="arena-details-row">
+                        <span>Адрес:</span> <strong><?= safe($arena['address'] ?: 'Не указан') ?></strong>
+                    </div>
+                    <div class="arena-details-row">
+                        <span>Страна:</span> <strong><?= safe($arena['country'] ?: 'Россия') ?></strong>
+                    </div>
                 </a>
             <?php endforeach; ?>
         </section>
@@ -115,6 +121,8 @@
                     <p><strong>Покрытие:</strong> <?= safe($selected_arena['surface']) ?></p>
                     <p><strong>Мест:</strong> <?= safe($selected_arena['capacity']) ?></p>
                     <p><strong>Стоимость:</strong> <?= safe($selected_arena['price']) ?> ₽</p>
+                    <p><strong>Адрес:</strong> <?= safe($selected_arena['address'] ?: 'Не указан') ?></p>
+                    <p><strong>Страна:</strong> <?= safe($selected_arena['country'] ?: 'Россия') ?></p>
                     <p><strong>Статус:</strong> <span class="status-badge <?= ($selected_arena['status'] ?? '') === 'Занята' ? 'busy' : 'available' ?>"><?= ($selected_arena['status'] ?? '') === 'Занята' ? 'Занята до ' . (new DateTime($selected_arena['rental_end_date']))->format('d.m.Y') : safe($selected_arena['status']) ?></span></p>
                     <p><strong>Арендатор:</strong> <?= empty($selected_arena['renter_name']) ? 'Нет' : safe($selected_arena['renter_name']) ?></p>
                 </div>
@@ -164,6 +172,14 @@
                         Вид спорта
                         <input type="text" name="sport_type" value="<?= safe($selected_arena['sport_type']) ?>">
                     </label>
+                    <label>
+                        Адрес
+                        <input type="text" name="address" value="<?= safe($selected_arena['address'] ?? '') ?>" placeholder="Например: Wembley Rd, London NW1 7JE, UK">
+                    </label>
+                    <label>
+                        Страна
+                        <input type="text" name="country" value="<?= safe($selected_arena['country'] ?? 'Россия') ?>" placeholder="Россия, Испания, Япония и т.д.">
+                    </label>
                     <button type="submit">Сохранить арену</button>
                 </form>
                 <form method="post" action="/delete_arena/<?= urlencode((string)$selected_arena['id']) ?>" onsubmit="return confirm('Удалить арену?');">
@@ -176,8 +192,20 @@
     </div>
 
     <section class="card create-form">
-        <h2>Добавить новую арену</h2>
-        <form method="post" action="/create_arena" enctype="multipart/form-data">
+        <div class="preset-header-row">
+            <div>
+                <h2>Добавить новую арену</h2>
+                <p class="subtitle-small">Используйте готовые пресеты из разных стран мира или заполните данные вручную.</p>
+            </div>
+            <div class="preset-pills" aria-label="Готовые пресеты арен">
+                <button type="button" class="preset-pill" data-preset="spain">Испания — Camp Nou</button>
+                <button type="button" class="preset-pill" data-preset="uk">Великобритания — Wembley</button>
+                <button type="button" class="preset-pill" data-preset="brazil">Бразилия — Maracanã</button>
+                <button type="button" class="preset-pill" data-preset="japan">Япония — Tokyo Dome</button>
+                <button type="button" class="preset-pill" data-preset="russia">Россия — Лужники</button>
+            </div>
+        </div>
+        <form method="post" action="/create_arena" enctype="multipart/form-data" id="arena-create-form">
             <label>
                 Название
                 <input type="text" name="name" required>
@@ -210,6 +238,22 @@
                 </select>
             </label>
             <label>
+                Адрес
+                <input type="text" name="address" placeholder="Например: C. d'Arístides Maillol, 12, Barcelona">
+            </label>
+            <label>
+                Страна
+                <select name="country">
+                    <option value="Россия">Россия</option>
+                    <option value="Испания">Испания</option>
+                    <option value="Великобритания">Великобритания</option>
+                    <option value="Бразилия">Бразилия</option>
+                    <option value="Япония">Япония</option>
+                    <option value="США">США</option>
+                    <option value="Германия">Германия</option>
+                </select>
+            </label>
+            <label>
                 Загружайте изображение с устройства
                 <input type="file" name="image_file" accept="image/*" required>
             </label>
@@ -217,5 +261,72 @@
         </form>
     </section>
 </main>
+<script>
+    const presets = {
+        spain: {
+            name: 'Camp Nou',
+            surface: 'Газон',
+            capacity: 99354,
+            price: 180000,
+            sport_type: 'Футбол',
+            address: 'C. d\'Arístides Maillol, 12, 08028 Barcelona',
+            country: 'Испания'
+        },
+        uk: {
+            name: 'Wembley Stadium',
+            surface: 'Газон',
+            capacity: 90000,
+            price: 220000,
+            sport_type: 'Футбол',
+            address: 'Wembley Rd, London NW1 7JE, UK',
+            country: 'Великобритания'
+        },
+        brazil: {
+            name: 'Maracanã',
+            surface: 'Газон',
+            capacity: 78838,
+            price: 170000,
+            sport_type: 'Футбол',
+            address: 'Rua Professor Eurico Rabelo, s/n, Rio de Janeiro',
+            country: 'Бразилия'
+        },
+        japan: {
+            name: 'Tokyo Dome',
+            surface: 'Искусственное покрытие',
+            capacity: 46000,
+            price: 150000,
+            sport_type: 'Баскетбол',
+            address: '1-3-61 Koraku, Bunkyo City, Tokyo 112-0004, Japan',
+            country: 'Япония'
+        },
+        russia: {
+            name: 'Лужники',
+            surface: 'Газон',
+            capacity: 81000,
+            price: 200000,
+            sport_type: 'Футбол',
+            address: 'Лужнецкая наб., 24, Москва',
+            country: 'Россия'
+        }
+    };
+
+    const form = document.getElementById('arena-create-form');
+    if (form) {
+        document.querySelectorAll('[data-preset]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const preset = presets[button.dataset.preset];
+                if (!preset) return;
+
+                form.querySelector('[name="name"]').value = preset.name;
+                form.querySelector('[name="surface"]').value = preset.surface;
+                form.querySelector('[name="capacity"]').value = preset.capacity;
+                form.querySelector('[name="price"]').value = preset.price;
+                form.querySelector('[name="sport_type"]').value = preset.sport_type;
+                form.querySelector('[name="address"]').value = preset.address;
+                form.querySelector('[name="country"]').value = preset.country;
+            });
+        });
+    }
+</script>
 </body>
 </html>

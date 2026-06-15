@@ -193,6 +193,12 @@ function ensureArenaColumns(PDO $pdo): void
     if (!in_array('rental_end_date', $columns, true)) {
         $pdo->exec('ALTER TABLE arenas ADD COLUMN rental_end_date TEXT DEFAULT NULL');
     }
+    if (!in_array('address', $columns, true)) {
+        $pdo->exec("ALTER TABLE arenas ADD COLUMN address TEXT DEFAULT ''");
+    }
+    if (!in_array('country', $columns, true)) {
+        $pdo->exec("ALTER TABLE arenas ADD COLUMN country TEXT DEFAULT 'Россия'");
+    }
 }
 
 function ensureTournamentColumns(PDO $pdo): void
@@ -235,10 +241,12 @@ function seedSampleData(PDO $pdo): void
 {
     $count = (int)$pdo->query('SELECT COUNT(*) FROM arenas')->fetchColumn();
     if ($count === 0) {
-        $stmt = $pdo->prepare('INSERT INTO arenas(name, surface, capacity, price, status, sport_type, image_path, rental_end_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-        $stmt->execute(['Арена №1', 'Газон', 5000, 12000, 'Свободна', 'Футбол', '/static/img/91eb99dd66d9d762ff35ec7b05baa40c.jpg', null]);
-        $stmt->execute(['Арена №2', 'Искусственное покрытие', 3200, 9500, 'Занята', 'Футбол', '/static/img/arena-default.svg', '2026-10-20']);
-        $stmt->execute(['Арена №3', 'Паркет', 2000, 7000, 'Свободна', 'Баскетбол', '/static/img/arena-default.svg', null]);
+        $stmt = $pdo->prepare('INSERT INTO arenas(name, surface, capacity, price, status, sport_type, image_path, rental_end_date, address, country) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt->execute(['Camp Nou', 'Газон', 99354, 180000, 'Свободна', 'Футбол', '/static/img/arena-default.svg', null, 'C. d\'Arístides Maillol, 12, 08028 Barcelona', 'Испания']);
+        $stmt->execute(['Wembley Stadium', 'Газон', 90000, 220000, 'Занята', 'Футбол', '/static/img/arena-default.svg', '2026-10-20', 'Wembley Rd, London NW1 7JE, UK', 'Великобритания']);
+        $stmt->execute(['Maracanã', 'Газон', 78838, 170000, 'Свободна', 'Футбол', '/static/img/arena-default.svg', null, 'Rua Professor Eurico Rabelo, s/n, Rio de Janeiro', 'Бразилия']);
+        $stmt->execute(['Tokyo Dome', 'Искусственное покрытие', 46000, 150000, 'Свободна', 'Баскетбол', '/static/img/arena-default.svg', null, '1-3-61 Koraku, Bunkyo City, Tokyo 112-0004, Japan', 'Япония']);
+        $stmt->execute(['Лужники', 'Газон', 81000, 200000, 'Свободна', 'Футбол', '/static/img/arena-default.svg', null, 'Лужнецкая наб., 24, Москва', 'Россия']);
     }
 
     $count = (int)$pdo->query('SELECT COUNT(*) FROM tournaments')->fetchColumn();
@@ -437,7 +445,7 @@ function handleArenas(PDO $pdo): void
     $capacityFilter = $_GET['capacity'] ?? 'all';
     $selectedId = isset($_GET['selected']) ? (int)$_GET['selected'] : null;
 
-    $stmt = $pdo->prepare('SELECT a.id, a.name, a.surface, a.capacity, a.price, a.status, a.sport_type, a.renter_id, a.image_path, a.rental_end_date, u.username AS renter_name FROM arenas a LEFT JOIN users u ON a.renter_id = u.id');
+    $stmt = $pdo->prepare('SELECT a.id, a.name, a.surface, a.capacity, a.price, a.status, a.sport_type, a.renter_id, a.image_path, a.rental_end_date, a.address, a.country, u.username AS renter_name FROM arenas a LEFT JOIN users u ON a.renter_id = u.id');
     $stmt->execute();
     $rows = $stmt->fetchAll();
 
@@ -646,6 +654,8 @@ function handleCreateArena(PDO $pdo): void
     $price = (int)($_POST['price'] ?? 0);
     $status = trim($_POST['status'] ?? 'Свободна');
     $sportType = trim($_POST['sport_type'] ?? 'Футбол');
+    $address = trim($_POST['address'] ?? '');
+    $country = trim($_POST['country'] ?? 'Россия');
     $imagePath = trim($_POST['image_path'] ?? '');
     $rentalEndDate = trim($_POST['rental_end_date'] ?? '');
 
@@ -655,8 +665,8 @@ function handleCreateArena(PDO $pdo): void
     }
 
     ensureArenaColumns($pdo);
-    $stmt = $pdo->prepare('INSERT INTO arenas(name, surface, capacity, price, status, sport_type, image_path, rental_end_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-    $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $imagePath ?: '/static/img/arena-default.svg', $rentalEndDate ?: null]);
+    $stmt = $pdo->prepare('INSERT INTO arenas(name, surface, capacity, price, status, sport_type, image_path, rental_end_date, address, country) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $imagePath ?: '/static/img/arena-default.svg', $rentalEndDate ?: null, $address, $country]);
     redirect('/arenas');
 }
 
@@ -668,6 +678,8 @@ function handleUpdateArena(PDO $pdo, int $arenaId): void
     $price = (int)($_POST['price'] ?? 0);
     $status = trim($_POST['status'] ?? 'Свободна');
     $sportType = trim($_POST['sport_type'] ?? 'Футбол');
+    $address = trim($_POST['address'] ?? '');
+    $country = trim($_POST['country'] ?? 'Россия');
     $imagePath = trim($_POST['image_path'] ?? '');
     $rentalEndDate = trim($_POST['rental_end_date'] ?? '');
 
@@ -677,11 +689,11 @@ function handleUpdateArena(PDO $pdo, int $arenaId): void
     }
 
     if ($status !== 'Занята') {
-        $stmt = $pdo->prepare('UPDATE arenas SET name = ?, surface = ?, capacity = ?, price = ?, status = ?, sport_type = ?, renter_id = NULL, image_path = ?, rental_end_date = NULL WHERE id = ?');
-        $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $imagePath ?: '/static/img/arena-default.svg', $arenaId]);
+        $stmt = $pdo->prepare('UPDATE arenas SET name = ?, surface = ?, capacity = ?, price = ?, status = ?, sport_type = ?, address = ?, country = ?, renter_id = NULL, image_path = ?, rental_end_date = NULL WHERE id = ?');
+        $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $address, $country, $imagePath ?: '/static/img/arena-default.svg', $arenaId]);
     } else {
-        $stmt = $pdo->prepare('UPDATE arenas SET name = ?, surface = ?, capacity = ?, price = ?, status = ?, sport_type = ?, image_path = ?, rental_end_date = ? WHERE id = ?');
-        $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $imagePath ?: '/static/img/arena-default.svg', $rentalEndDate ?: null, $arenaId]);
+        $stmt = $pdo->prepare('UPDATE arenas SET name = ?, surface = ?, capacity = ?, price = ?, status = ?, sport_type = ?, address = ?, country = ?, image_path = ?, rental_end_date = ? WHERE id = ?');
+        $stmt->execute([$name, $surface, $capacity, $price, $status, $sportType, $address, $country, $imagePath ?: '/static/img/arena-default.svg', $rentalEndDate ?: null, $arenaId]);
     }
 
     $query = sprintf('selected=%d&status=%s&sport=%s&capacity=%s', $arenaId, urlencode($_GET['status'] ?? 'all'), urlencode($_GET['sport'] ?? 'all'), urlencode($_GET['capacity'] ?? 'all'));
